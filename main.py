@@ -1,9 +1,8 @@
 from fastapi import  FastAPI
+import dotenv 
+dotenv.load_dotenv()
+from routers import base
+
 
 app=FastAPI()
-
-@app.get("/welcome/")
-def welcome():
-    return {
-        "message":"hello world"
-    }
+app.include_router(base.base_router)
