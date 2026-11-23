@@ -19,7 +19,7 @@ class DataController(BaseController):
 
         return True , ResponseSignal.FILE_SUCCESSFULLY_VALIDATED.value
 
-    def get_unique_filename(self , original_file_name:str , project_id):
+    def get_unique_filepath(self , original_file_name:str , project_id):
 
         file_dir_path = ProjectController().get_project_path(project_id=project_id)
         clean_file_name=self.cleaned_file_name(original_file_name=original_file_name)
@@ -37,7 +37,7 @@ class DataController(BaseController):
                         "_",
                         clean_file_name
                     )
-        return full_file_name
+        return full_file_name, (random_string+"_"+clean_file_name)
 
     def cleaned_file_name(self , original_file_name:str):
         cleaned_name = re.sub(r'[^\w.]','',original_file_name.strip())

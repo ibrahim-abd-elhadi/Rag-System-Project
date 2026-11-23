@@ -25,7 +25,7 @@ async def upload_file(product_id:str,file: UploadFile ,
         )
 
     
-    project_path = DataController().get_unique_filename(
+    project_path, key_file_name = DataController().get_unique_filepath(
         original_file_name=file.filename,
         project_id=product_id)
 
@@ -43,5 +43,7 @@ async def upload_file(product_id:str,file: UploadFile ,
                 )
 
     return {
-        "signal": ResponseSignal.FILE_SUCCESSFULLY_UPLOADED
+        "signal": ResponseSignal.FILE_SUCCESSFULLY_UPLOADED,
+        "file_name": key_file_name
+
     }        
