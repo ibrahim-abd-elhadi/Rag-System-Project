@@ -8,4 +8,5 @@ class ResponseSignal(str,Enum):
     FILE_FAILED_VALIDATION = "FILE FAILED VALIDATION"
     FILE_TYPE_NOT_SUPPORTED = "FILE TYPE NOT SUPPORTED"
     FILE_SIZE_EXCEEDED ="FILE SIZE EXCEEDED"
-    
+    PROCESSING_FAILED = "processing failed try again later"
+    PROCESSING_SUCESS = "processing success"

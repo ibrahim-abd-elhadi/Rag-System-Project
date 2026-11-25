@@ -3,9 +3,10 @@ from fastapi.responses import JSONResponse
 import os
 import aiofiles
 from helpers import Settings , get_settings
-from controllers import DataController 
+from controllers import DataController , ProcessController
 from models import ResponseSignal
 import logging
+from .schemas import ProcessRequest
 
 logs = logging.getLogger('uvicorn.error')
 
@@ -47,3 +48,26 @@ async def upload_file(product_id:str,file: UploadFile ,
         "file_name": key_file_name
 
     }        
+
+@data_router.post("/process/{project_id}")
+async def process(project_id:str , request:ProcessRequest):
+
+    chunk_size = request.chunk_size
+    chunk_overlab= request.overlab_size
+    file_id = request.file_id
+
+    process_control = ProcessController(project_id=project_id)
+    
+    file_content= process_control.get_file_content(file_id=file_id)
+
+    chunks=process_control.get_chunks(file_id=file_id,file_content=file_content,
+                                      chunk_size=chunk_size,
+                                      chunk_overlap=chunk_overlab
+                                      )
+
+    if chunks is None or len(chunks) ==0:
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content= ResponseSignal.PROCESSING_FAILED
+        )
+    return chunks
