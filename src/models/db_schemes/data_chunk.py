@@ -1,17 +1,19 @@
-from pydantic import BaseModel,Field
+from pydantic import BaseModel,Field,ConfigDict,BeforeValidator
 from bson.objectid import ObjectId
+from typing_extensions import Annotated
 from typing import Optional
 
+PyObjectId = Annotated[str, BeforeValidator(str)]
 class DataChunk(BaseModel):
 
-    _id : Optional[ObjectId]
+    id : Optional[PyObjectId]=Field(default=None,alias="_id")
     chunk_text : str =Field(...,min_length=1)
     chunk_metadata :dict
     chunk_order : int =Field(...,gt=0)
     chunk_project_id : ObjectId
 
 
-    class config:
-        arbitrary_types_allowed = True
+    model_config = ConfigDict(
+        arbitrary_types_allowed = True)
 
     

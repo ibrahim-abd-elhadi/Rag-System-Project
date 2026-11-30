@@ -1,4 +1,4 @@
-from fastapi import APIRouter , Depends , UploadFile ,status
+from fastapi import APIRouter , Depends , UploadFile ,status, Request
 from fastapi.responses import JSONResponse
 import os
 import aiofiles
@@ -7,15 +7,23 @@ from controllers import DataController , ProcessController
 from models import ResponseSignal
 import logging
 from .schemas import ProcessRequest
+from models import ProjectModel , ChunkModel
+from models.db_schemes.data_chunk import DataChunk
+from bson.objectid import ObjectId
+
 
 logs = logging.getLogger('uvicorn.error')
 
 data_router = APIRouter(prefix="/data/v1")
 
 @data_router.post("/upload/{product_id}")
-async def upload_file(product_id:str,file: UploadFile , 
+async def upload_file(request:Request, product_id:str,file: UploadFile , 
                       app_settings: Settings = Depends(get_settings)):
-    
+
+    project_model = ProjectModel(
+        db_client=request.app.db_client
+    )
+    project = await project_model.get_or_create_project(project_id=product_id)
     is_valid , result = DataController().validate_uploaded_file(file=file)
     if not is_valid:
         return JSONResponse(
@@ -50,11 +58,18 @@ async def upload_file(product_id:str,file: UploadFile ,
     }        
 
 @data_router.post("/process/{project_id}")
-async def process(project_id:str , request:ProcessRequest):
+async def process(app_request:Request ,project_id:str , request:ProcessRequest):
 
     chunk_size = request.chunk_size
     chunk_overlab= request.overlab_size
     file_id = request.file_id
+    do_reset = request.do_reset
+
+    project_model = ProjectModel(
+        db_client=app_request.app.db_client
+    )
+
+    project_id_in_db = await project_model.get_or_create_project(project_id=project_id)
 
     process_control = ProcessController(project_id=project_id)
     
@@ -70,4 +85,35 @@ async def process(project_id:str , request:ProcessRequest):
             status_code=status.HTTP_400_BAD_REQUEST,
             content= ResponseSignal.PROCESSING_FAILED
         )
-    return chunks
+
+
+    chunk_file = [
+        DataChunk(
+            chunk_text=chunk.page_content,
+            chunk_metadata=chunk.metadata,
+            chunk_order=i+1,
+            chunk_project_id= ObjectId(project_id_in_db.id),
+        )
+        for i, chunk in enumerate(chunks)
+    ]
+
+    chunk_model = ChunkModel(
+        db_client= app_request.app.db_client
+    )
+
+    if do_reset==1:
+        deleted= await chunk_model.delete_chunk_by_project_id(
+            project_id= ObjectId(project_id_in_db.id)
+        )
+
+    chunk_lenth = await chunk_model.insert_many_chunks(chunk_file)
+
+    
+
+
+    return JSONResponse(
+        content={
+            "signal": ResponseSignal.PROCESSING_SUCESS,
+            "inserted_chunks": chunk_lenth
+        }
+    )
