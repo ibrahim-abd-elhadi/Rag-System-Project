@@ -20,7 +20,7 @@ data_router = APIRouter(prefix="/data/v1")
 async def upload_file(request:Request, product_id:str,file: UploadFile , 
                       app_settings: Settings = Depends(get_settings)):
 
-    project_model = ProjectModel(
+    project_model = await ProjectModel.create_instance(
         db_client=request.app.db_client
     )
     project = await project_model.get_or_create_project(project_id=product_id)
@@ -65,7 +65,7 @@ async def process(app_request:Request ,project_id:str , request:ProcessRequest):
     file_id = request.file_id
     do_reset = request.do_reset
 
-    project_model = ProjectModel(
+    project_model = await ProjectModel.create_instance(
         db_client=app_request.app.db_client
     )
 
@@ -97,7 +97,7 @@ async def process(app_request:Request ,project_id:str , request:ProcessRequest):
         for i, chunk in enumerate(chunks)
     ]
 
-    chunk_model = ChunkModel(
+    chunk_model = await ChunkModel.create_instance(
         db_client= app_request.app.db_client
     )
 
