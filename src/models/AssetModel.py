@@ -39,10 +39,28 @@ class AssetModel(BaseDataModel):
 
     async def get_all_assets(self , project_id:str,asset_type:str):
 
-        return await self.collection.find({
+        assets= await self.collection.find({
             "asset_project_id":ObjectId(project_id),
             "asset_type":asset_type,
         }).to_list(length=None)
+
+        return [
+            Asset(**asset)
+            for asset in assets
+        ]
+
+    async def get_asset_by_id(self,asset_id:str,project_id:str):
+        asset =  await self.collection.find_one({
+            "_id":asset_id,
+            "asset_project_id":project_id
+        })
+
+        if asset is not None:
+            return Asset(**asset)
+
+        return None
+            
+    
 
         
 

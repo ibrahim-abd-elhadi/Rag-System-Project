@@ -10,3 +10,6 @@ class ResponseSignal(str,Enum):
     FILE_SIZE_EXCEEDED ="FILE SIZE EXCEEDED"
     PROCESSING_FAILED = "processing failed try again later"
     PROCESSING_SUCESS = "processing success"
+    INVALID_OBJECT_ID= "this file id is not valid"
+    ERROR_NO_FILES_FOUNDED = "there are no files founded on this project"
+    

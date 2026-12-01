@@ -24,18 +24,22 @@ class ProcessController(BaseController):
             file_id
         )
 
-        if file_ext == ProcessingEnum.TXT:
-            return TextLoader(file_path, encoding="utf-8")
+        if os.path.exists(file_path):
 
-        if file_ext == ProcessingEnum.PDF:
-            return PyMuPDFLoader(file_path)
+            if file_ext == ProcessingEnum.TXT:
+                return TextLoader(file_path, encoding="utf-8")
+
+            if file_ext == ProcessingEnum.PDF:
+                return PyMuPDFLoader(file_path)
 
         return None
 
     def get_file_content(self ,file_id):
 
         loader =self.get_file_loader(file_id=file_id)
-        return loader.load()
+        if loader is not None:
+            return loader.load()
+        return None
 
     def get_chunks(self, file_id:str , file_content:list, 
                    chunk_size:int=100, chunk_overlap:int=20):

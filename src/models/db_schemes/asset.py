@@ -10,7 +10,7 @@ class Asset(BaseModel):
     asset_type: str = Field(...,min_length=1)
     asset_size : int = Field(gt=0,default=None)
     asset_pushed_at : datetime = Field(default=datetime.now(timezone.utc))
-    asset_config :dict = Field(gt=0,default=None)
+    asset_config : Optional[dict] = None
 
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
