@@ -4,11 +4,11 @@ import os
 import aiofiles
 from helpers import Settings , get_settings
 from controllers import DataController , ProcessController
-from models import ResponseSignal
+from models import ResponseSignal,Types
 import logging
 from .schemas import ProcessRequest
-from models import ProjectModel , ChunkModel
-from models.db_schemes.data_chunk import DataChunk
+from models import ProjectModel , ChunkModel, AssetModel
+from models.db_schemes import DataChunk,Asset
 from bson.objectid import ObjectId
 
 
@@ -51,9 +51,22 @@ async def upload_file(request:Request, product_id:str,file: UploadFile ,
                         }
                 )
 
+    asset = Asset(
+        asset_project_id=ObjectId(project.id),
+        file_name=key_file_name,
+        asset_size= file.size//1024,
+        asset_type=Types.File
+    )
+    
+    asset_model = await AssetModel.create_instance(db_client=request.app.db_client)
+    asset_result= await asset_model.create_asset(
+        asset=asset
+    )
+
     return {
         "signal": ResponseSignal.FILE_SUCCESSFULLY_UPLOADED,
-        "file_name": key_file_name
+        "file_id": str(asset_result.id),
+        
 
     }        
 
@@ -62,12 +75,14 @@ async def process(app_request:Request ,project_id:str , request:ProcessRequest):
 
     chunk_size = request.chunk_size
     chunk_overlab= request.overlab_size
-    file_id = request.file_id
+    #file_id = request.file_id
     do_reset = request.do_reset
 
     project_model = await ProjectModel.create_instance(
         db_client=app_request.app.db_client
     )
+
+
 
     project_id_in_db = await project_model.get_or_create_project(project_id=project_id)
 
