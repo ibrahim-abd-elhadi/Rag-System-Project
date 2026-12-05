@@ -13,6 +13,22 @@ class Settings(BaseSettings):
     MONGODB_URL: str
     MONGODB_DATABASE : str
 
+    GENERATION_BACKEND :str
+    EMBEDDING_BACKEND :str
+
+    OPENAI_API_KEY: str= None
+    OPENAI_API_URL: str=None
+    COHERE_API_KEY :str=None
+
+    GENERATION_MODE_ID: str=None
+    EMBEDDING_MODEL_ID: str=None
+    EMBEDDING_MODEL_SIZE: int=None
+
+    DEFAULT_MAX_INPUT_CHARACTER: str=None
+    DEFAULT_MAX_OUTPT_TOKENS: str=None
+    DEFAULT_TEMPERATUER: int=None
+
+
     model_config = SettingsConfigDict(env_file=".env",extra="ignore")
 
 def get_settings():

@@ -3,6 +3,7 @@ from routes import base , data
 from motor.motor_asyncio import AsyncIOMotorClient
 from helpers import get_settings
 from contextlib import asynccontextmanager
+from stores.llm import LLMFactoryProvider
 
 
 
@@ -12,6 +13,16 @@ async def lifespan(app: FastAPI):
 
     app.mongo_conn = AsyncIOMotorClient(settings.MONGODB_URL)
     app.db_client = app.mongo_conn[settings.MONGODB_DATABASE]
+
+    llm_factory_provider= LLMFactoryProvider(settings)
+    #generation client
+    app.generation_client = llm_factory_provider.create(provider=settings.GENERATION_BACKEND)
+    app.generation_client.set_generation_model(model_id=settings.GENERATION_MODE_ID)
+
+    #embedding client
+    app.embedding_client= llm_factory_provider.create(provider=settings.EMBEDDING_BACKEND)
+    app.embedding_client.set_embedding_model(model_id=settings.EMBEDDING_MODEL_ID,
+                                             embedding_size=settings.EMBEDDING_MODEL_SIZE)
 
     yield
     app.mongo_conn.close()  

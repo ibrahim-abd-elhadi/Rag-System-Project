@@ -82,7 +82,8 @@ class OpenAIProvider(LLMinterface):
 
         response = self.client.embeddings.create(
             model=self.embedding_model_id,
-            input=text
+            input=text,
+            document_type=document_type
         )
 
         if not response or not response.data or len(response.data) ==0 or not response.data[0].embedding:
