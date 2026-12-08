@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     DEFAULT_TEMPERATUER: int=None
 
 
+    
+    DISTANCE_METHOD:str
+    VECTORDB_PROVIDER: str
+    VECTORDB_PATH :str
+
     model_config = SettingsConfigDict(env_file=".env",extra="ignore")
 
 def get_settings():
