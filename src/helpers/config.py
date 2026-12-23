@@ -24,15 +24,18 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL_ID: str=None
     EMBEDDING_MODEL_SIZE: int=None
 
-    DEFAULT_MAX_INPUT_CHARACTER: str=None
-    DEFAULT_MAX_OUTPT_TOKENS: str=None
-    DEFAULT_TEMPERATUER: int=None
+    DEFAULT_MAX_INPUT_CHARACTER: int=None
+    DEFAULT_MAX_OUTPT_TOKENS: int=None
+    DEFAULT_TEMPERATUER: float=None
 
 
     
     DISTANCE_METHOD:str
     VECTORDB_PROVIDER: str
     VECTORDB_PATH :str
+
+    DEFAULT_LANGUAGE : str
+    PRIMARY_LANGUAGE: str
 
     model_config = SettingsConfigDict(env_file=".env",extra="ignore")
 

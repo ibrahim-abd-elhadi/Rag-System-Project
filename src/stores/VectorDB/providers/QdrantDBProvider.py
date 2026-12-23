@@ -4,6 +4,7 @@ from ..VectorDBEnums import DistanceMethodEnums
 import logging
 from typing import List
 import uuid
+from models.db_schemes import RetrivedDocument
 
 class QdrantDBProvider(VectorDBInterface):
 
@@ -151,7 +152,15 @@ class QdrantDBProvider(VectorDBInterface):
                 with_payload=True,
             )
             
-            return result.points
+            if not result:
+                return None
+
+            return [RetrivedDocument(**{
+                    "text":item.payload["text"],
+                    "score":item.score
+                    })
+                    for item in result.points]
+            
             
         except Exception as e:
             self.logger.error(f"error while searching by vector as {e}")

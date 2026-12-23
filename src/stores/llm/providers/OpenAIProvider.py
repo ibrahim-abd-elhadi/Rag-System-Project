@@ -1,6 +1,6 @@
 from ..LLMinterface import LLMinterface
 from openai import OpenAI
-from llm import OpenAIenmu
+from ...llm import OpenAIenmu
 import logging
 
 class OpenAIProvider(LLMinterface):
@@ -23,9 +23,10 @@ class OpenAIProvider(LLMinterface):
         self.embedding_size = None
 
 
-        self.client = OpenAI(api_key=self.api_key,api_url=self.api_url)
+        self.client = OpenAI(api_key=self.api_key,base_url=self.api_url)
 
         self.logger = logging.getLogger(__name__)
+        self.enums =OpenAIenmu
 
 
     def process_text(self, text:str):
@@ -41,7 +42,7 @@ class OpenAIProvider(LLMinterface):
         self.embedding_size=embedding_size
 
     
-    def generate_text(self,prompt:str,chat_history:list,max_output_tokens:int,
+    def generate_text(self,prompt:str,chat_history:list=None,max_output_tokens:int=1000,
                       Temperature:float =None):
 
         if not self.client:
@@ -56,6 +57,7 @@ class OpenAIProvider(LLMinterface):
         max_output_tokens = max_output_tokens if max_output_tokens else self.default_max_output_tokens
         Temperature = Temperature if Temperature else self.default_generation_temperature
 
+        chat_history = list(chat_history) if chat_history is not None else []
         chat_history.append(self.construct_prompt(prompt=prompt,role=OpenAIenmu.USER))
         response = self.client.chat.completions.create(
             model= self.generation_model_id,

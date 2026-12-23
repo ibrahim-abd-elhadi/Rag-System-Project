@@ -1,7 +1,7 @@
-from providers import QdrantDBProvider
+from .providers import QdrantDBProvider
 from helpers import Settings
-from VectorDBEnums import VectorDB
-from ...controllers import BaseController
+from .VectorDBEnums import VectorDB
+from controllers import BaseController
 
 class VectorDBProviderFactory():
 

@@ -13,7 +13,7 @@ class BaseController:
         )
 
         self.db_path = os.path.join(
-                 self.dir_name_path,
+                 self.dir_name,
                  "assets"
                  "vectordb",
             )

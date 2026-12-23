@@ -1,5 +1,5 @@
 from .providers import OpenAIProvider ,CohereProvider
-from LLMenums import LLMenums
+from .LLMenums import LLMenums
 from helpers import Settings
 
 class LLMFactoryProvider:

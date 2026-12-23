@@ -70,6 +70,25 @@ class ChunkModel(BaseDataModel):
 
         return result.deleted_count
 
+    async def get_chunks_by_project_id(self,project_id:str,page:int=1,page_size:int=50):
+
+        if not ObjectId.is_valid(project_id):
+            return []
+
+        page = max(1,page)
+
+        cursor = self.collection.find({
+            "chunk_project_id":ObjectId(project_id)
+        }).skip((page-1)*page_size).limit(page_size)
+
+        chunks_list = []
+        async for chunk in cursor:
+            chunks_list.append(
+                DataChunk(**chunk)
+            )
+
+        return chunks_list    
+
 
 
         

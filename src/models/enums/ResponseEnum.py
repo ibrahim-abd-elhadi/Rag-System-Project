@@ -12,4 +12,10 @@ class ResponseSignal(str,Enum):
     PROCESSING_SUCESS = "processing success"
     INVALID_OBJECT_ID= "this file id is not valid"
     ERROR_NO_FILES_FOUNDED = "there are no files founded on this project"
+    ERROR_INSERTING_IN_VECTORB_CLIENT = "error ecured while inserting in db client"
+    SUCCESS_INSERTING_IN_VECTORDB_CLIENT= "SUCCESSFULLY INSERTION IN VECTORDB CLIENT"
+    ERROR_GETTING_INFO = "ERROR ECURED WHILE GETTING THE INFO"
+    SUCCESSFUL_INFO_RETRIVAL = "INFO RETRIVED SUCCESSFULLY"
+    ERROR_GENRATING_RESPONSE= "error while generationg your answer"
+    SUCCESSFUL_RESPONDING = "YOUR RESPONSE GENERATED SUCCESSFULLY"
     
