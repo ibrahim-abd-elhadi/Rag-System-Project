@@ -1,0 +1,21 @@
+from enum import Enum
+
+class ResponseSignal(str,Enum):
+
+    FILE_SUCCESSFULLY_UPLOADED = "file uploaded seccessfully"
+    FILE_FAILED_UPLOADED = "file failed uploaded"
+    FILE_SUCCESSFULLY_VALIDATED = "FILE SUCCESSFULLY VALIDATED"
+    FILE_FAILED_VALIDATION = "FILE FAILED VALIDATION"
+    FILE_TYPE_NOT_SUPPORTED = "FILE TYPE NOT SUPPORTED"
+    FILE_SIZE_EXCEEDED ="FILE SIZE EXCEEDED"
+    PROCESSING_FAILED = "processing failed try again later"
+    PROCESSING_SUCESS = "processing success"
+    INVALID_OBJECT_ID= "this file id is not valid"
+    ERROR_NO_FILES_FOUNDED = "there are no files founded on this project"
+    ERROR_INSERTING_IN_VECTORB_CLIENT = "error ecured while inserting in db client"
+    SUCCESS_INSERTING_IN_VECTORDB_CLIENT= "SUCCESSFULLY INSERTION IN VECTORDB CLIENT"
+    ERROR_GETTING_INFO = "ERROR ECURED WHILE GETTING THE INFO"
+    SUCCESSFUL_INFO_RETRIVAL = "INFO RETRIVED SUCCESSFULLY"
+    ERROR_GENRATING_RESPONSE= "error while generationg your answer"
+    SUCCESSFUL_RESPONDING = "YOUR RESPONSE GENERATED SUCCESSFULLY"
+    
